@@ -5,35 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Massimiliano Bertin</title>
 <meta name="description" content="Massimiliano Bertin, sito personale">
+<meta name="theme-color" content="#0a1330">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#6b6862;--line:#e6e3dc;--accent:#1f5f8b;--card:#fff}
-  @media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe7;--muted:#9c9890;--line:#2b2a27;--accent:#7cb8e0;--card:#1c1b19}}
+  :root{--bg:#0a1330;--card:#0f1c44;--fg:#e8edf7;--muted:#8d9bbd;--line:#1f2f5e;--lime:#b6ff3b}
   *{box-sizing:border-box}
+  html{color-scheme:dark}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
-  a{color:var(--accent)}
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-  header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-  header nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:14px}
-  header nav a:hover{color:var(--fg)}
-  .lang{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:18px}
-  .hero{display:flex;gap:28px;align-items:center;padding:56px 0 40px}
-  .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--line)}
-  h1{font-family:Fraunces,serif;font-size:clamp(34px,6vw,48px);line-height:1.1;margin:0 0 8px}
-  .role{color:var(--muted);font-size:18px;margin:0}
-  section{padding:32px 0;border-top:1px solid var(--line)}
-  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
-  .item{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-bottom:22px}
-  .item .when{color:var(--muted);font-size:14px}
+  a{color:var(--lime);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  header strong{font-family:"JetBrains Mono",monospace;color:var(--lime)}
+  header nav a{margin-left:18px;color:var(--muted);font-size:14px}
+  header nav a:hover{color:var(--fg);text-decoration:none}
+  .lang{background:none;border:1px solid var(--lime);color:var(--lime);border-radius:6px;padding:2px 9px;cursor:pointer;margin-left:18px;font:600 12px "JetBrains Mono",monospace}
+  .lang:hover{background:var(--lime);color:var(--bg)}
+  .hero{display:flex;gap:32px;align-items:center;padding:56px 0 44px}
+  .hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
+  .hello{font:400 14px "JetBrains Mono",monospace;color:var(--lime);margin:0 0 6px}
+  h1{font-size:clamp(34px,6vw,50px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+  .role{color:var(--muted);font-size:17px;margin:0 0 18px}
+  .btns a{display:inline-block;border:1px solid var(--lime);border-radius:8px;padding:7px 16px;margin:0 10px 8px 0;font:600 14px "JetBrains Mono",monospace}
+  .btns a:first-child{background:var(--lime);color:var(--bg)}
+  .btns a:hover{text-decoration:none;filter:brightness(1.1)}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h2{font:600 13px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin:0 0 22px}
+  h2::before{content:"# ";opacity:.6}
+  .item{display:grid;grid-template-columns:150px 1fr;gap:18px;margin-bottom:14px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:8px}
+  .item .when{color:var(--muted);font:13px/1.9 "JetBrains Mono",monospace}
   .item h3{margin:0;font-size:17px}
   .item .org{color:var(--muted);font-size:15px}
-  .item p{margin:6px 0 0}
+  .item p{margin:6px 0 0;color:#c9d2e6}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
-  .links a{display:inline-block;margin-right:18px}
-  footer{color:var(--muted);font-size:13px;padding:40px 0}
-  @media (max-width:600px){.hero{flex-direction:column;align-items:flex-start}.item{grid-template-columns:1fr;gap:2px}header nav a.opt{display:none}}
+  .tags span{border:1px solid var(--lime);color:var(--fg);border-radius:6px;padding:3px 11px;font:13px "JetBrains Mono",monospace}
+  .links a{display:inline-block;margin-right:22px;font-family:"JetBrains Mono",monospace}
+  footer{color:var(--muted);font:12px "JetBrains Mono",monospace;padding:40px 0;border-top:1px solid var(--line)}
+  @media (max-width:600px){.hero{flex-direction:column;align-items:flex-start;padding-top:28px}.item{grid-template-columns:1fr;gap:2px}header nav a.opt{display:none}}
 </style>
 </head>
 <body>
@@ -51,8 +61,10 @@
   <div class="hero">
     <img id="photo" alt="Massimiliano Bertin">
     <div>
+      <p class="hello">~$ whoami</p>
       <h1>Massimiliano Bertin</h1>
       <p class="role" data-t="headline"></p>
+      <div class="btns" id="btns"></div>
     </div>
   </div>
 
@@ -62,7 +74,7 @@
   <section id="skills"><h2 data-t="nav_skills"></h2><div class="tags" id="skl"></div></section>
   <section id="contact"><h2 data-t="nav_contact"></h2><div class="links" id="lnk"></div></section>
 
-  <footer>© <span id="y"></span> Massimiliano Bertin</footer>
+  <footer>// © <span id="y"></span> Massimiliano Bertin</footer>
 </div>
 
 <script>
@@ -70,8 +82,8 @@
 const DATA = {
   photo: "photo.jpg",               // his photo, put next to this file (hidden if missing)
   links: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/massimiliano-bertin/" },
     { label: "GitHub", url: "https://github.com/MrFasolo97" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/massimiliano-bertin/" },
   ],
   skills: ["Linux (Debian/Ubuntu)", "Bash", "Docker", "CI/CD", "ZFS", "IPFS", "Node.js", "Express", "MongoDB", "MySQL",
            "JavaScript", "System Administration", "Computer Networking", "Reverse proxy", "CodeQL", "DevOps"],
@@ -134,7 +146,7 @@ function render(){
   document.getElementById("education").hidden = !t.education.length;
   document.getElementById("skills").hidden = !DATA.skills.length;
   document.getElementById("skl").innerHTML = DATA.skills.map(s => `<span>${esc(s)}</span>`).join("");
-  document.getElementById("lnk").innerHTML = DATA.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+  document.getElementById("btns").innerHTML = document.getElementById("lnk").innerHTML = DATA.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
   document.getElementById("lang").textContent = lang === "it" ? "EN" : "IT";
 }
 document.getElementById("lang").onclick = () => { lang = lang === "it" ? "en" : "it"; localStorage.setItem("lang", lang); render(); };
