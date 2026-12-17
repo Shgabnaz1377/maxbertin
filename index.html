@@ -138,7 +138,7 @@ function render(){
   document.getElementById("lang").textContent = lang === "it" ? "EN" : "IT";
 }
 document.getElementById("lang").onclick = () => { lang = lang === "it" ? "en" : "it"; localStorage.setItem("lang", lang); render(); };
-const img = document.getElementById("photo"); img.src = DATA.photo; img.onerror = () => img.style.visibility = "hidden";
+const img = document.getElementById("photo"); img.src = DATA.photo; img.onerror = () => img.style.display = "none";
 document.getElementById("y").textContent = new Date().getFullYear();
 render();
 </script>
