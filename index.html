@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massimiliano Bertin</title>
+<meta name="description" content="Massimiliano Bertin, sito personale">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#6b6862;--line:#e6e3dc;--accent:#1f5f8b;--card:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe7;--muted:#9c9890;--line:#2b2a27;--accent:#7cb8e0;--card:#1c1b19}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+  header nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:14px}
+  header nav a:hover{color:var(--fg)}
+  .lang{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:18px}
+  .hero{display:flex;gap:28px;align-items:center;padding:56px 0 40px}
+  .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--line)}
+  h1{font-family:Fraunces,serif;font-size:clamp(34px,6vw,48px);line-height:1.1;margin:0 0 8px}
+  .role{color:var(--muted);font-size:18px;margin:0}
+  section{padding:32px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+  .item{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-bottom:22px}
+  .item .when{color:var(--muted);font-size:14px}
+  .item h3{margin:0;font-size:17px}
+  .item .org{color:var(--muted);font-size:15px}
+  .item p{margin:6px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+  .links a{display:inline-block;margin-right:18px}
+  footer{color:var(--muted);font-size:13px;padding:40px 0}
+  @media (max-width:600px){.hero{flex-direction:column;align-items:flex-start}.item{grid-template-columns:1fr;gap:2px}header nav a.opt{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <strong>MB</strong>
+    <nav>
+      <a class="opt" href="#about" data-t="nav_about"></a>
+      <a class="opt" href="#experience" data-t="nav_exp"></a>
+      <a href="#contact" data-t="nav_contact"></a>
+      <button class="lang" id="lang">EN</button>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img id="photo" alt="Massimiliano Bertin">
+    <div>
+      <h1>Massimiliano Bertin</h1>
+      <p class="role" data-t="headline"></p>
+    </div>
+  </div>
+
+  <section id="about"><h2 data-t="nav_about"></h2><p data-t="about"></p></section>
+  <section id="experience"><h2 data-t="nav_exp"></h2><div id="exp"></div></section>
+  <section id="education"><h2 data-t="nav_edu"></h2><div id="edu"></div></section>
+  <section id="skills"><h2 data-t="nav_skills"></h2><div class="tags" id="skl"></div></section>
+  <section id="contact"><h2 data-t="nav_contact"></h2><div class="links" id="lnk"></div></section>
+
+  <footer>© <span id="y"></span> Massimiliano Bertin</footer>
+</div>
+
+<script>
+/* ==== ALL CONTENT LIVES HERE: fill from his LinkedIn ==== */
+const DATA = {
+  photo: "photo.jpg",               // his photo, put next to this file (hidden if missing)
+  links: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/massimiliano-bertin/" },
+    { label: "GitHub", url: "https://github.com/MrFasolo97" },
+  ],
+  skills: ["Linux (Debian/Ubuntu)", "Bash", "Docker", "CI/CD", "ZFS", "IPFS", "Node.js", "Express", "MongoDB", "MySQL",
+           "JavaScript", "System Administration", "Computer Networking", "Reverse proxy", "CodeQL", "DevOps"],
+  it: {
+    nav_about: "Chi sono", nav_exp: "Esperienza", nav_edu: "Formazione", nav_skills: "Competenze", nav_contact: "Contatti",
+    headline: "Junior DevOps Engineer @ CODELAND · Storage & Infrastructure · Padova",
+    about: "Junior DevOps Engineer in CODELAND (Milano), con oltre dieci anni di pratica continuativa nell'amministrazione di sistemi Linux e nell'ecosistema Node.js. Ho progettato e gestisco in autonomia un'infrastruttura di storage ibrida da 50 TB su ZFS e un nodo IPFS di edge-caching, e sviluppo strumenti open source per IPFS e per l'ecosistema DTube/Avalon. Mi interessano infrastruttura affidabile, automazione e software sicuro e manutenibile. Lingue: italiano (madrelingua), inglese.",
+    experience: [
+      { when:"ott 2026 – oggi", title:"Junior DevOps Engineer", org:"CodeLand S.r.l. · Milano",
+        text:"Gestione e automazione di ambienti Linux, server e hosting; supporto a pipeline CI/CD, deploy e monitoraggio; collaborazione con il team di sviluppo su infrastruttura, sicurezza e affidabilità." },
+      { when:"2022 – oggi", title:"Storage Engineer & Infrastructure Architect", org:"Progetti personali",
+        text:"Storage ibrido da 50 TB su ZFS (RAIDZ) con integrità auto-riparante; edge-caching IPFS su VPS con reverse proxy personalizzato; amministrazione Linux orientata ad automazione, sicurezza e alta disponibilità." },
+      { when:"2018 – oggi", title:"Sviluppatore Back-end", org:"Freelance e collaborazioni",
+        text:"API REST scalabili con Node.js, Express e Mongoose/MySQL2; GitHub Code Scanning / CodeQL nelle pipeline CI/CD; ESLint e logging di audit con log4js." },
+      { when:"ago 2025 – ott 2026", title:"Full Stack Developer", org:"GOL – Gruppo Ospedaliero Leonardo · Abano Terme",
+        text:"Dati e software INAZ per formazione e certificazioni del personale; ottimizzazione e migrazione dello storage di rete; standardizzazione degli archivi digitali." },
+      { when:"2022", title:"Assistant Store Manager (stage)", org:"Windtre",
+        text:"Supporto tecnico e hardware ai clienti, gestione operativa del punto vendita." },
+      { when:"2019 – 2021", title:"Back Office e Comunicazione", org:"Consorzio Veneto Insieme",
+        text:"Report statistici e dataset; database dei volontari e comunicazione interna; migrazione del sito istituzionale su WordPress." },
+    ],
+    education: [
+      { when:"", title:"Informatica, laurea triennale (percorso non completato)", org:"Università degli Studi di Padova" },
+    ],
+  },
+  en: {
+    nav_about: "About", nav_exp: "Experience", nav_edu: "Education", nav_skills: "Skills", nav_contact: "Contact",
+    headline: "Junior DevOps Engineer @ CODELAND · Storage & Infrastructure · Padua, Italy",
+    about: "Junior DevOps Engineer at CODELAND (Milan), with more than ten years of continuous hands-on work in Linux system administration and the Node.js ecosystem. I designed and run a 50 TB hybrid storage setup on ZFS and an IPFS edge-caching node, and I build open-source tools for IPFS and the DTube/Avalon ecosystem. I care about reliable infrastructure, automation, and secure, maintainable software. Languages: Italian (native), English.",
+    experience: [
+      { when:"Oct 2026 – now", title:"Junior DevOps Engineer", org:"CodeLand S.r.l. · Milan",
+        text:"Running and automating Linux environments, servers and hosting; supporting CI/CD pipelines, deployments and monitoring; working with the dev team on infrastructure, security and reliability." },
+      { when:"2022 – now", title:"Storage Engineer & Infrastructure Architect", org:"Personal projects",
+        text:"50 TB hybrid storage on ZFS (RAIDZ) with self-healing data integrity; IPFS edge caching on a VPS with a custom reverse proxy; Linux administration focused on automation, security and high availability." },
+      { when:"2018 – now", title:"Back-end Developer", org:"Freelance and collaborations",
+        text:"Scalable REST APIs with Node.js, Express and Mongoose/MySQL2; GitHub Code Scanning / CodeQL in CI/CD pipelines; ESLint and audit logging with log4js." },
+      { when:"Aug 2025 – Oct 2026", title:"Full Stack Developer", org:"GOL – Gruppo Ospedaliero Leonardo · Abano Terme",
+        text:"Data and INAZ software for staff training and certifications; network storage optimisation and migration; standardised digital archives." },
+      { when:"2022", title:"Assistant Store Manager (internship)", org:"Windtre",
+        text:"Technical and hardware support for customers, day-to-day store operations." },
+      { when:"2019 – 2021", title:"Back Office & Communication", org:"Consorzio Veneto Insieme",
+        text:"Statistical reports and datasets; volunteer database and internal communication; migrated the institutional website to WordPress." },
+    ],
+    education: [
+      { when:"", title:"Computer Science, bachelor's programme (not completed)", org:"University of Padua" },
+    ],
+  },
+};
+/* ======================================================== */
+
+let lang = localStorage.getItem("lang") || (navigator.language.startsWith("it") ? "it" : "en");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const list = items => items.map(i => `<div class="item"><div class="when">${esc(i.when)}</div><div><h3>${esc(i.title)}</h3><div class="org">${esc(i.org)}</div>${i.text ? `<p>${esc(i.text)}</p>` : ""}</div></div>`).join("");
+function render(){
+  const t = DATA[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  document.getElementById("exp").innerHTML = list(t.experience);
+  document.getElementById("edu").innerHTML = list(t.education);
+  document.getElementById("education").hidden = !t.education.length;
+  document.getElementById("skills").hidden = !DATA.skills.length;
+  document.getElementById("skl").innerHTML = DATA.skills.map(s => `<span>${esc(s)}</span>`).join("");
+  document.getElementById("lnk").innerHTML = DATA.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+  document.getElementById("lang").textContent = lang === "it" ? "EN" : "IT";
+}
+document.getElementById("lang").onclick = () => { lang = lang === "it" ? "en" : "it"; localStorage.setItem("lang", lang); render(); };
+const img = document.getElementById("photo"); img.src = DATA.photo; img.onerror = () => img.style.visibility = "hidden";
+document.getElementById("y").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
