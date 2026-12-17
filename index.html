@@ -39,6 +39,14 @@
   .item h3{margin:0;font-size:17px}
   .item .org{color:var(--muted);font-size:15px}
   .item p{margin:6px 0 0;color:#c9d2e6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:8px;padding:14px 16px;color:var(--fg)}
+  .proj:hover{text-decoration:none;border-color:var(--lime)}
+  .proj b{font:600 15px "JetBrains Mono",monospace;color:var(--lime);word-break:break-word}
+  .proj p{margin:6px 0 10px;font-size:14px;color:#c9d2e6;flex:1}
+  .proj small{font:12px "JetBrains Mono",monospace;color:var(--muted)}
+  .sub{font:600 12px "JetBrains Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 10px}
+  .more{display:inline-block;margin-top:16px;font-family:"JetBrains Mono",monospace}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tags span{border:1px solid var(--lime);color:var(--fg);border-radius:6px;padding:3px 11px;font:13px "JetBrains Mono",monospace}
   .links a{display:inline-block;margin-right:22px;font-family:"JetBrains Mono",monospace}
@@ -52,6 +60,7 @@
     <strong>MB</strong>
     <nav>
       <a class="opt" href="#about" data-t="nav_about"></a>
+      <a class="opt" href="#projects" data-t="nav_proj"></a>
       <a class="opt" href="#experience" data-t="nav_exp"></a>
       <a href="#contact" data-t="nav_contact"></a>
       <button class="lang" id="lang">EN</button>
@@ -69,6 +78,11 @@
   </div>
 
   <section id="about"><h2 data-t="nav_about"></h2><p data-t="about"></p></section>
+  <section id="projects"><h2 data-t="nav_proj"></h2>
+    <div class="sub" data-t="proj_own"></div><div class="grid" id="own"></div>
+    <div class="sub" data-t="proj_contrib"></div><div class="grid" id="contrib"></div>
+    <a class="more" href="https://github.com/MrFasolo97?tab=repositories" target="_blank" rel="noopener" data-t="proj_all"></a>
+  </section>
   <section id="experience"><h2 data-t="nav_exp"></h2><div id="exp"></div></section>
   <section id="education"><h2 data-t="nav_edu"></h2><div id="edu"></div></section>
   <section id="skills"><h2 data-t="nav_skills"></h2><div class="tags" id="skl"></div></section>
@@ -85,9 +99,28 @@ const DATA = {
     { label: "GitHub", url: "https://github.com/MrFasolo97" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/massimiliano-bertin/" },
   ],
+  projects: {
+    own: [
+      { name:"ipfs-caching", lang:"JavaScript", it:"Servizio di caching IPFS con gestione dei pin e MongoDB: la base del suo nodo di edge-caching.", en:"IPFS caching service with pin management and MongoDB, the core of his edge-caching node." },
+      { name:"dtube-new-signup", lang:"JavaScript", it:"La nuova pagina di registrazione di DTube: meno spam e verifica anonima e decentralizzata con Gitcoin Passport.", en:"DTube's new sign-up page: less spam, with anonymous, decentralised verification through Gitcoin Passport." },
+      { name:"avalon-reverse-proxy", lang:"JavaScript", it:"Reverse proxy davanti all'API di Avalon che blocca le transazioni degli utenti soggetti a DMCA.", en:"Reverse proxy in front of the Avalon API that filters transactions from DMCA-restricted users." },
+      { name:"dtube-autopinner", lang:"JavaScript", it:"Pinna automaticamente su IPFS e BTFS i video e le immagini pubblicati sulla blockchain di DTube.", en:"Automatically pins videos and images from the DTube blockchain to IPFS and BTFS." },
+      { name:"dtube-web3storage-uploader", lang:"JavaScript", it:"Servizio di upload di DTube verso web3.storage.", en:"DTube's web3.storage upload service." },
+      { name:"yt2ipfs", lang:"Python", it:"Salva video e file collegati da YouTube su IPFS.", en:"Saves YouTube videos and related files to IPFS." },
+    ],
+    contrib: [
+      { name:"avalon", upstream:"brishtiteveja/avalon", lang:"JavaScript", it:"La blockchain Avalon per la distribuzione social, alla base di DTube.", en:"Avalon, the social-distribution blockchain behind DTube." },
+      { name:"avalon_docker", upstream:"brishtiteveja/avalon_docker", lang:"JavaScript", it:"Avalon in Docker, per avviare un nodo in pochi comandi.", en:"Dockerised Avalon, to run a node in a few commands." },
+      { name:"javalon2", upstream:"dtube/javalon", lang:"JavaScript", it:"Modulo JavaScript per comunicare con l'API di Avalon.", en:"JavaScript module for talking to the Avalon API." },
+      { name:"ipfsVideoUploader", upstream:"oneloveipfs/ipfsVideoUploader", lang:"JavaScript", it:"Uploader multipiattaforma su IPFS per i video di DTube e 3Speak.", en:"Cross-platform IPFS uploader for DTube and 3Speak videos." },
+      { name:"DTubeGo", upstream:"dtube/DTubeGo", lang:"Dart", it:"App mobile di DTube in Flutter.", en:"DTube's mobile app, built with Flutter." },
+      { name:"dblocks", upstream:"techcoderx/dblocks", lang:"JavaScript", it:"Block explorer della blockchain Avalon.", en:"Block explorer for the Avalon blockchain." },
+    ],
+  },
   skills: ["Linux (Debian/Ubuntu)", "Bash", "Docker", "CI/CD", "ZFS", "IPFS", "Node.js", "Express", "MongoDB", "MySQL",
            "JavaScript", "System Administration", "Computer Networking", "Reverse proxy", "CodeQL", "DevOps"],
   it: {
+    nav_proj: "Progetti", proj_own: "Progetti miei", proj_contrib: "Contributi open source", proj_all: "Tutti i repository su GitHub →",
     nav_about: "Chi sono", nav_exp: "Esperienza", nav_edu: "Formazione", nav_skills: "Competenze", nav_contact: "Contatti",
     headline: "Junior DevOps Engineer @ CODELAND · Storage & Infrastructure · Padova",
     about: "Junior DevOps Engineer in CODELAND (Milano), con oltre dieci anni di pratica continuativa nell'amministrazione di sistemi Linux e nell'ecosistema Node.js. Ho progettato e gestisco in autonomia un'infrastruttura di storage ibrida da 50 TB su ZFS e un nodo IPFS di edge-caching, e sviluppo strumenti open source per IPFS e per l'ecosistema DTube/Avalon. Mi interessano infrastruttura affidabile, automazione e software sicuro e manutenibile. Lingue: italiano (madrelingua), inglese.",
@@ -110,6 +143,7 @@ const DATA = {
     ],
   },
   en: {
+    nav_proj: "Projects", proj_own: "My projects", proj_contrib: "Open-source contributions", proj_all: "All repositories on GitHub →",
     nav_about: "About", nav_exp: "Experience", nav_edu: "Education", nav_skills: "Skills", nav_contact: "Contact",
     headline: "Junior DevOps Engineer @ CODELAND · Storage & Infrastructure · Padua, Italy",
     about: "Junior DevOps Engineer at CODELAND (Milan), with more than ten years of continuous hands-on work in Linux system administration and the Node.js ecosystem. I designed and run a 50 TB hybrid storage setup on ZFS and an IPFS edge-caching node, and I build open-source tools for IPFS and the DTube/Avalon ecosystem. I care about reliable infrastructure, automation, and secure, maintainable software. Languages: Italian (native), English.",
@@ -141,6 +175,9 @@ function render(){
   const t = DATA[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  const card = p => `<a class="proj" href="https://github.com/MrFasolo97/${esc(p.name)}" target="_blank" rel="noopener"><b>${esc(p.name)}</b><p>${esc(p[lang])}</p><small>${esc(p.lang)}${p.upstream ? " · " + esc(p.upstream) : ""}</small></a>`;
+  document.getElementById("own").innerHTML = DATA.projects.own.map(card).join("");
+  document.getElementById("contrib").innerHTML = DATA.projects.contrib.map(card).join("");
   document.getElementById("exp").innerHTML = list(t.experience);
   document.getElementById("edu").innerHTML = list(t.education);
   document.getElementById("education").hidden = !t.education.length;
